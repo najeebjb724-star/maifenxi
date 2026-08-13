@@ -74,14 +74,14 @@ export default function App() {
   }
 
   return (
-    <main>
-      <header>
+    <main className="site-shell">
+      <header className="masthead">
         <a href="#consultation" aria-label="Atelier Mei home">Atelier Mei</a>
         <p>Private style consultation · Your image stays with you</p>
       </header>
 
-      <section aria-labelledby="page-title">
-        <p>Personal style, thoughtfully edited</p>
+      <section className="hero" aria-labelledby="page-title">
+        <p className="eyebrow">Personal style, thoughtfully edited</p>
         <h1 id="page-title">Dress like yourself,<br /><em>with more intention.</em></h1>
         <p>
           Bring a portrait and a point of view. Leave with a practical color,
@@ -89,13 +89,13 @@ export default function App() {
         </p>
       </section>
 
-      <div id="consultation">
+      <div className="consultation" id="consultation">
         <ProgressRail current={step} furthest={furthest} onNavigate={goTo} />
 
         {step === 'portrait' && (
-          <div>
+          <div className="consultation-panel upload-step">
             <PortraitUpload previewUrl={previewUrl} onSelect={selectPortrait} />
-            <button type="button" disabled={!portrait} onClick={continueToBrief}>
+            <button className="primary-action" type="button" disabled={!portrait} onClick={continueToBrief}>
               Continue to your brief
             </button>
           </div>
@@ -116,7 +116,7 @@ export default function App() {
         )}
       </div>
 
-      <footer>
+      <footer className="footer">
         <p>Style guidance, never a judgment.</p>
         <p>No identity, health, personality, or attractiveness analysis.</p>
       </footer>

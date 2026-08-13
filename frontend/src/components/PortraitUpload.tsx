@@ -30,16 +30,17 @@ export function PortraitUpload({ previewUrl, onSelect }: PortraitUploadProps) {
   }
 
   return (
-    <section aria-labelledby="portrait-title">
-      <p>Step one</p>
+    <section className="portrait-upload" aria-labelledby="portrait-title">
+      <p className="eyebrow">Step one</p>
       <h2 id="portrait-title">Begin with a portrait</h2>
       <p>
         Choose a clear, front-facing photo in natural light. It stays in this
         browser and is never sent to the style service.
       </p>
 
-      <label>
-        <span>Choose a portrait</span>
+      <label className="upload-control">
+        <span className="upload-prompt">Choose a portrait</span>
+        <span className="upload-detail">JPG, PNG or WebP · up to 10 MB</span>
         <input
           type="file"
           accept="image/jpeg,image/png,image/webp"
@@ -47,8 +48,13 @@ export function PortraitUpload({ previewUrl, onSelect }: PortraitUploadProps) {
         />
       </label>
 
-      {error && <p role="alert">{error}</p>}
-      {previewUrl && <img src={previewUrl} alt="Your selected portrait preview" />}
+      {error && <p className="error-message" role="alert">{error}</p>}
+      {previewUrl && (
+        <div className="portrait-preview">
+          <img src={previewUrl} alt="Your selected portrait preview" />
+          <span>Ready for your edit</span>
+        </div>
+      )}
     </section>
   )
 }

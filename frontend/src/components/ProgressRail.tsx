@@ -16,7 +16,7 @@ export function ProgressRail({ current, furthest, onNavigate }: ProgressRailProp
   const furthestIndex = STEPS.findIndex(({ id }) => id === furthest)
 
   return (
-    <nav aria-label="Consultation progress">
+    <nav className="progress-rail" aria-label="Consultation progress">
       <ol>
         {STEPS.map((step, index) => (
           <li key={step.id}>

@@ -31,16 +31,16 @@ export function StyleBrief({ value, submitting, error, onChange, onSubmit }: Sty
   }
 
   return (
-    <section aria-labelledby="brief-title">
-      <p>Step two</p>
+    <section className="consultation-panel style-brief" aria-labelledby="brief-title">
+      <p className="eyebrow">Step two</p>
       <h2 id="brief-title">Set the brief</h2>
       <p>Your choices—not assumptions about your portrait—shape this edit.</p>
 
       <form onSubmit={submit}>
-        <fieldset>
+        <fieldset className="choice-group">
           <legend>Where are you dressing for?</legend>
           {OCCASIONS.map((option) => (
-            <label key={option.value}>
+            <label className="choice-card" key={option.value}>
               <input
                 type="radio"
                 name="occasion"
@@ -55,10 +55,10 @@ export function StyleBrief({ value, submitting, error, onChange, onSubmit }: Sty
           ))}
         </fieldset>
 
-        <fieldset>
+        <fieldset className="choice-group">
           <legend>What should the look feel like?</legend>
           {DIRECTIONS.map((option) => (
-            <label key={option.value}>
+            <label className="choice-card" key={option.value}>
               <input
                 type="radio"
                 name="direction"
@@ -73,7 +73,7 @@ export function StyleBrief({ value, submitting, error, onChange, onSubmit }: Sty
           ))}
         </fieldset>
 
-        <label>
+        <label className="notes-field">
           <span>Anything else your stylist should know?</span>
           <textarea
             maxLength={300}
@@ -85,8 +85,8 @@ export function StyleBrief({ value, submitting, error, onChange, onSubmit }: Sty
           />
         </label>
 
-        {error && <p role="alert">{error}</p>}
-        <button type="submit" disabled={submitting}>
+        {error && <p className="error-message" role="alert">{error}</p>}
+        <button className="primary-action" type="submit" disabled={submitting}>
           {submitting ? 'Creating your edit…' : error ? 'Try again' : 'Create my style edit'}
         </button>
       </form>
