@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.schemas import StylePlan, StyleRequest
+from app.services.style_advisor import build_style_plan
 from app.settings import Settings
 
 
@@ -18,3 +20,8 @@ app.add_middleware(
 @app.get("/api/v1/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.post("/api/v1/analyze", response_model=StylePlan)
+def analyze(request: StyleRequest) -> StylePlan:
+    return build_style_plan(request)
